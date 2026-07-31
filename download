@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Add Question{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3>Add Question to: {{ quiz.title }}</h3>
+            <a href="{{ url_for('admin.dashboard') }}" class="btn btn-outline-secondary btn-sm">
+                Done — Back to Dashboard
+            </a>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('admin.add_question', quiz_id=quiz.id) }}">
+                    <div class="mb-3">
+                        <label for="question_text" class="form-label">Question</label>
+                        <input type="text" class="form-control" id="question_text" name="question_text" required autofocus>
+                    </div>
+
+                    <p class="form-label mb-1">Choices (mark the correct one)</p>
+
+                    {% for i in range(1, 5) %}
+                        <div class="input-group mb-2">
+                            <span class="input-group-text">
+                                <input class="form-check-input mt-0" type="radio"
+                                       name="correct_choice" value="{{ i }}" required
+                                       aria-label="Mark choice {{ i }} as correct">
+                            </span>
+                            <input type="text" class="form-control"
+                                   name="choice_{{ i }}"
+                                   placeholder="Choice {{ i }}" required>
+                        </div>
+                    {% endfor %}
+
+                    <button type="submit" class="btn btn-success mt-3">Save Question</button>
+                </form>
+            </div>
+        </div>
+
+        {% if quiz.questions %}
+            <h5>Questions added so far:</h5>
+            <ul class="list-group">
+                {% for question in quiz.questions %}
+                    <li class="list-group-item">
+                        {{ loop.index }}. {{ question.question_text }}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
